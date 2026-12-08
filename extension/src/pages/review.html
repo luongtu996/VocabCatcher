@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocabCatcher</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+</head>
+<body class="page review">
+  <main class="wrap">
+    <div class="row"><h1 data-i18n="reviewTitle"></h1><span class="spacer"></span><a href="words.html" data-i18n="popupWords"></a></div>
+    <div class="progress" id="progress"></div>
+
+    <section class="card hidden" id="card">
+      <div class="front">
+        <div class="row"><span class="word" id="word"></span><span class="spacer"></span>
+          <button class="btn secondary" id="speak" data-i18n-title="speak" aria-label="speak">🔊</button></div>
+        <div class="sentence" id="sentence"></div>
+      </div>
+      <div class="back hidden" id="back">
+        <div class="muted" id="ipa"></div>
+        <div id="meanings"></div>
+        <div class="sentence" id="fullSentence"></div>
+        <div class="source" id="source"></div>
+      </div>
+      <div style="margin-top:16px">
+        <button class="btn" id="show" style="width:100%" data-i18n="reviewShow"></button>
+        <div class="grade hidden" id="grade">
+          <button data-r="1"><span data-i18n="reviewAgain"></span><small></small></button>
+          <button data-r="2"><span data-i18n="reviewHard"></span><small></small></button>
+          <button data-r="3"><span data-i18n="reviewGood"></span><small></small></button>
+          <button data-r="4"><span data-i18n="reviewEasy"></span><small></small></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="empty hidden" id="empty">
+      <div class="big">🎉</div>
+      <h2 data-i18n="reviewDone"></h2>
+      <p class="muted" data-i18n="reviewDoneHint"></p>
+    </section>
+  </main>
+  <script src="../lib/ext.js"></script>
+  <script src="../lib/fsrs.js"></script>
+  <script src="../lib/speech.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>

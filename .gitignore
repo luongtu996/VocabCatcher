@@ -25,3 +25,10 @@ ios/DerivedData/
 
 # Env
 .env
+
+# SwiftPM
+ios/Core/.build/
+ios/Core/.swiftpm/
+
+# Test output
+tests/e2e/screenshots/

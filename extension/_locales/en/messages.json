@@ -1,0 +1,170 @@
+{
+  "extName": {
+    "message": "VocabCatcher"
+  },
+  "extDescription": {
+    "message": "Look up English words while you read, save them with their sentence and review them later."
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "saving": {
+    "message": "Saving…"
+  },
+  "notFound": {
+    "message": "Not in the dictionary yet"
+  },
+  "formOf": {
+    "message": "from: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "limitReached": {
+    "message": "Free plan limit reached (50 words). Open VocabCatcher to upgrade."
+  },
+  "saveFailed": {
+    "message": "Could not save. Try again."
+  },
+  "savedOffline": {
+    "message": "Saved. Will sync with the app later."
+  },
+  "speak": {
+    "message": "Pronounce"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "popupEnabledHere": {
+    "message": "Look up words on this site"
+  },
+  "popupTrigger": {
+    "message": "Look up by"
+  },
+  "popupTriggerSelection": {
+    "message": "Selecting a word"
+  },
+  "popupTriggerDblclick": {
+    "message": "Double-tapping a word"
+  },
+  "popupSavedToday": {
+    "message": "Saved today"
+  },
+  "popupDue": {
+    "message": "To review"
+  },
+  "popupTotal": {
+    "message": "Words"
+  },
+  "popupStreak": {
+    "message": "Day streak"
+  },
+  "popupOpenApp": {
+    "message": "Open VocabCatcher"
+  },
+  "popupReview": {
+    "message": "Review"
+  },
+  "popupWords": {
+    "message": "My words"
+  },
+  "popupPending": {
+    "message": "$VALUE$ waiting to sync",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNoPage": {
+    "message": "Open a web page to look up words."
+  },
+  "reviewTitle": {
+    "message": "Review"
+  },
+  "reviewShow": {
+    "message": "Show answer"
+  },
+  "reviewAgain": {
+    "message": "Again"
+  },
+  "reviewHard": {
+    "message": "Hard"
+  },
+  "reviewGood": {
+    "message": "Good"
+  },
+  "reviewEasy": {
+    "message": "Easy"
+  },
+  "reviewDone": {
+    "message": "All done for now!"
+  },
+  "reviewDoneHint": {
+    "message": "New words appear here after you save them in Safari or Chrome."
+  },
+  "reviewLeft": {
+    "message": "$VALUE$ left",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reviewSource": {
+    "message": "Source"
+  },
+  "wordsTitle": {
+    "message": "My words"
+  },
+  "wordsSearch": {
+    "message": "Search"
+  },
+  "wordsEmpty": {
+    "message": "No saved words yet. Select a word on any page to start."
+  },
+  "wordsExport": {
+    "message": "Export CSV"
+  },
+  "wordsDelete": {
+    "message": "Delete"
+  },
+  "wordsDeleteConfirm": {
+    "message": "Delete \"$VALUE$\"?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wordsNote": {
+    "message": "Note"
+  },
+  "wordsDue": {
+    "message": "due $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wordsDueNow": {
+    "message": "due now"
+  },
+  "wordsNew": {
+    "message": "new"
+  },
+  "alsoFormOf": {
+    "message": "Also a form of “$VALUE$” →",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  }
+}

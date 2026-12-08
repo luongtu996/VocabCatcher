@@ -1,0 +1,15 @@
+{
+  "name": "vocabcatcher",
+  "private": true,
+  "version": "1.0.0",
+  "description": "VocabCatcher Safari/Chrome extension and tooling",
+  "scripts": {
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "node tests/e2e/run.js",
+    "fsrs:vectors": "node tests/tools/gen-fsrs-vectors.js",
+    "dict:build": "python3 -I tools/dict-build/build.py"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocabCatcher</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+</head>
+<body class="popup">
+  <header>
+    <img src="../../icons/icon-64.png" alt="">
+    <h1>VocabCatcher</h1>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b id="due">–</b><span data-i18n="popupDue"></span></div>
+    <div class="stat"><b id="savedToday">–</b><span data-i18n="popupSavedToday"></span></div>
+    <div class="stat"><b id="total">–</b><span data-i18n="popupTotal"></span></div>
+    <div class="stat" id="streakBox"><b id="streak">–</b><span data-i18n="popupStreak"></span></div>
+  </div>
+
+  <div class="card">
+    <div class="setting" id="siteRow">
+      <span><span data-i18n="popupEnabledHere"></span><br><small class="muted" id="host"></small></span>
+      <label class="switch"><input type="checkbox" id="siteEnabled"><span></span></label>
+    </div>
+    <div class="setting">
+      <span data-i18n="popupTrigger"></span>
+      <select id="trigger">
+        <option value="selection" data-i18n="popupTriggerSelection"></option>
+        <option value="dblclick" data-i18n="popupTriggerDblclick"></option>
+      </select>
+    </div>
+  </div>
+
+  <p class="muted hidden" id="pending"></p>
+
+  <div class="actions">
+    <a class="btn hidden" id="openApp" href="vocabcatcher://review" data-i18n="popupOpenApp"></a>
+    <button class="btn hidden" id="review"></button>
+    <button class="btn secondary hidden" id="words" data-i18n="popupWords"></button>
+  </div>
+
+  <script src="../lib/ext.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

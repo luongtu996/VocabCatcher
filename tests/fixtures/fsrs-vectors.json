@@ -1,0 +1,1114 @@
+{
+ "generatedFrom": "extension/src/lib/fsrs.js",
+ "t0": 1767254400000,
+ "scenarios": {
+  "easy_first": [
+   {
+    "now": 1767254400000,
+    "rating": 4,
+    "card": {
+     "due": 1768464000000,
+     "stability": 13.8206,
+     "difficulty": 3.932,
+     "elapsedDays": 0,
+     "scheduledDays": 14,
+     "reps": 1,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767254400000
+    },
+    "log": {
+     "rating": 4,
+     "state": 0,
+     "reviewedAt": 1767254400000,
+     "elapsedDays": 0,
+     "scheduledDays": 14
+    },
+    "preview": {
+     "1": 300000,
+     "2": 1296000000,
+     "3": 1468800000,
+     "4": 1987200000
+    }
+   },
+   {
+    "now": 1768464000000,
+    "rating": 4,
+    "card": {
+     "due": 1779436800000,
+     "stability": 127.48152524,
+     "difficulty": 3.1004463,
+     "elapsedDays": 14,
+     "scheduledDays": 127,
+     "reps": 2,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1768464000000
+    },
+    "log": {
+     "rating": 4,
+     "state": 2,
+     "reviewedAt": 1768464000000,
+     "elapsedDays": 14,
+     "scheduledDays": 127
+    },
+    "preview": {
+     "1": 300000,
+     "2": 11059200000,
+     "3": 11232000000,
+     "4": 11664000000
+    }
+   },
+   {
+    "now": 1779436800000,
+    "rating": 4,
+    "card": {
+     "due": 1864022400000,
+     "stability": 979.42735709,
+     "difficulty": 2.29467076,
+     "elapsedDays": 127,
+     "scheduledDays": 979,
+     "reps": 3,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1779436800000
+    },
+    "log": {
+     "rating": 4,
+     "state": 2,
+     "reviewedAt": 1779436800000,
+     "elapsedDays": 127,
+     "scheduledDays": 979
+    },
+    "preview": {
+     "1": 300000,
+     "2": 84672000000,
+     "3": 84844800000,
+     "4": 85190400000
+    }
+   }
+  ],
+  "good_path": [
+   {
+    "now": 1767254400000,
+    "rating": 3,
+    "card": {
+     "due": 1767255000000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 1,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254400000
+    },
+    "log": {
+     "rating": 3,
+     "state": 0,
+     "reviewedAt": 1767254400000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 345600000,
+     "4": 950400000
+    }
+   },
+   {
+    "now": 1767255000000,
+    "rating": 3,
+    "card": {
+     "due": 1767600600000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 0,
+     "scheduledDays": 4,
+     "reps": 2,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767255000000
+    },
+    "log": {
+     "rating": 3,
+     "state": 1,
+     "reviewedAt": 1767255000000,
+     "elapsedDays": 0,
+     "scheduledDays": 4
+    },
+    "preview": {
+     "1": 300000,
+     "2": 345600000,
+     "3": 604800000,
+     "4": 1036800000
+    }
+   },
+   {
+    "now": 1767600600000,
+    "rating": 3,
+    "card": {
+     "due": 1768896600000,
+     "stability": 14.80810051,
+     "difficulty": 5.1618,
+     "elapsedDays": 4,
+     "scheduledDays": 15,
+     "reps": 3,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767600600000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1767600600000,
+     "elapsedDays": 4,
+     "scheduledDays": 15
+    },
+    "preview": {
+     "1": 300000,
+     "2": 1296000000,
+     "3": 1468800000,
+     "4": 1900800000
+    }
+   },
+   {
+    "now": 1768896600000,
+    "rating": 3,
+    "card": {
+     "due": 1773130200000,
+     "stability": 49.46160495,
+     "difficulty": 5.1618,
+     "elapsedDays": 15,
+     "scheduledDays": 49,
+     "reps": 4,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1768896600000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1768896600000,
+     "elapsedDays": 15,
+     "scheduledDays": 49
+    },
+    "preview": {
+     "1": 300000,
+     "2": 4320000000,
+     "3": 4492800000,
+     "4": 4838400000
+    }
+   },
+   {
+    "now": 1773130200000,
+    "rating": 3,
+    "card": {
+     "due": 1785744600000,
+     "stability": 145.67063221,
+     "difficulty": 5.1618,
+     "elapsedDays": 49,
+     "scheduledDays": 146,
+     "reps": 5,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1773130200000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1773130200000,
+     "elapsedDays": 49,
+     "scheduledDays": 146
+    },
+    "preview": {
+     "1": 300000,
+     "2": 12614400000,
+     "3": 12787200000,
+     "4": 13046400000
+    }
+   }
+  ],
+  "hard_path": [
+   {
+    "now": 1767254400000,
+    "rating": 2,
+    "card": {
+     "due": 1767254700000,
+     "stability": 1.4003,
+     "difficulty": 6.3916,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 1,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254400000
+    },
+    "log": {
+     "rating": 2,
+     "state": 0,
+     "reviewedAt": 1767254400000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 86400000,
+     "4": 345600000
+    }
+   },
+   {
+    "now": 1767254700000,
+    "rating": 2,
+    "card": {
+     "due": 1767255300000,
+     "stability": 1.4003,
+     "difficulty": 7.2231537,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 2,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254700000
+    },
+    "log": {
+     "rating": 2,
+     "state": 1,
+     "reviewedAt": 1767254700000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 86400000,
+     "4": 345600000
+    }
+   },
+   {
+    "now": 1767255300000,
+    "rating": 3,
+    "card": {
+     "due": 1767341700000,
+     "stability": 1.4003,
+     "difficulty": 7.15925174,
+     "elapsedDays": 0,
+     "scheduledDays": 1,
+     "reps": 3,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767255300000
+    },
+    "log": {
+     "rating": 3,
+     "state": 1,
+     "reviewedAt": 1767255300000,
+     "elapsedDays": 0,
+     "scheduledDays": 1
+    },
+    "preview": {
+     "1": 300000,
+     "2": 172800000,
+     "3": 345600000,
+     "4": 691200000
+    }
+   },
+   {
+    "now": 1767341700000,
+    "rating": 2,
+    "card": {
+     "due": 1767514500000,
+     "stability": 1.89162551,
+     "difficulty": 7.96700824,
+     "elapsedDays": 1,
+     "scheduledDays": 2,
+     "reps": 4,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767341700000
+    },
+    "log": {
+     "rating": 2,
+     "state": 2,
+     "reviewedAt": 1767341700000,
+     "elapsedDays": 1,
+     "scheduledDays": 2
+    },
+    "preview": {
+     "1": 300000,
+     "2": 172800000,
+     "3": 345600000,
+     "4": 604800000
+    }
+   },
+   {
+    "now": 1767514500000,
+    "rating": 3,
+    "card": {
+     "due": 1767946500000,
+     "stability": 5.05780177,
+     "difficulty": 7.88004678,
+     "elapsedDays": 2,
+     "scheduledDays": 5,
+     "reps": 5,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767514500000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1767514500000,
+     "elapsedDays": 2,
+     "scheduledDays": 5
+    },
+    "preview": {
+     "1": 300000,
+     "2": 432000000,
+     "3": 604800000,
+     "4": 864000000
+    }
+   }
+  ],
+  "again_new": [
+   {
+    "now": 1767254400000,
+    "rating": 1,
+    "card": {
+     "due": 1767254460000,
+     "stability": 0.4872,
+     "difficulty": 7.6214,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 1,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254400000
+    },
+    "log": {
+     "rating": 1,
+     "state": 0,
+     "reviewedAt": 1767254400000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 86400000,
+     "4": 172800000
+    }
+   },
+   {
+    "now": 1767254460000,
+    "rating": 1,
+    "card": {
+     "due": 1767254760000,
+     "stability": 0.4872,
+     "difficulty": 9.2845074,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 2,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254460000
+    },
+    "log": {
+     "rating": 1,
+     "state": 1,
+     "reviewedAt": 1767254460000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 86400000,
+     "4": 172800000
+    }
+   },
+   {
+    "now": 1767254760000,
+    "rating": 3,
+    "card": {
+     "due": 1767341160000,
+     "stability": 0.4872,
+     "difficulty": 9.15670347,
+     "elapsedDays": 0,
+     "scheduledDays": 1,
+     "reps": 3,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767254760000
+    },
+    "log": {
+     "rating": 3,
+     "state": 1,
+     "reviewedAt": 1767254760000,
+     "elapsedDays": 0,
+     "scheduledDays": 1
+    },
+    "preview": {
+     "1": 300000,
+     "2": 86400000,
+     "3": 172800000,
+     "4": 345600000
+    }
+   },
+   {
+    "now": 1767341160000,
+    "rating": 3,
+    "card": {
+     "due": 1767513960000,
+     "stability": 1.54304657,
+     "difficulty": 9.03286146,
+     "elapsedDays": 1,
+     "scheduledDays": 2,
+     "reps": 4,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767341160000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1767341160000,
+     "elapsedDays": 1,
+     "scheduledDays": 2
+    },
+    "preview": {
+     "1": 300000,
+     "2": 172800000,
+     "3": 259200000,
+     "4": 432000000
+    }
+   }
+  ],
+  "lapse_in_review": [
+   {
+    "now": 1767254400000,
+    "rating": 3,
+    "card": {
+     "due": 1767255000000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 1,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254400000
+    },
+    "log": {
+     "rating": 3,
+     "state": 0,
+     "reviewedAt": 1767254400000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 345600000,
+     "4": 950400000
+    }
+   },
+   {
+    "now": 1767255000000,
+    "rating": 3,
+    "card": {
+     "due": 1767600600000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 0,
+     "scheduledDays": 4,
+     "reps": 2,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767255000000
+    },
+    "log": {
+     "rating": 3,
+     "state": 1,
+     "reviewedAt": 1767255000000,
+     "elapsedDays": 0,
+     "scheduledDays": 4
+    },
+    "preview": {
+     "1": 300000,
+     "2": 345600000,
+     "3": 604800000,
+     "4": 1036800000
+    }
+   },
+   {
+    "now": 1767600600000,
+    "rating": 3,
+    "card": {
+     "due": 1768896600000,
+     "stability": 14.80810051,
+     "difficulty": 5.1618,
+     "elapsedDays": 4,
+     "scheduledDays": 15,
+     "reps": 3,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767600600000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1767600600000,
+     "elapsedDays": 4,
+     "scheduledDays": 15
+    },
+    "preview": {
+     "1": 300000,
+     "2": 1296000000,
+     "3": 1468800000,
+     "4": 1900800000
+    }
+   },
+   {
+    "now": 1768896600000,
+    "rating": 1,
+    "card": {
+     "due": 1768896900000,
+     "stability": 3.14932125,
+     "difficulty": 6.901155,
+     "elapsedDays": 15,
+     "scheduledDays": 0,
+     "reps": 4,
+     "lapses": 1,
+     "state": 3,
+     "lastReview": 1768896600000
+    },
+    "log": {
+     "rating": 1,
+     "state": 2,
+     "reviewedAt": 1768896600000,
+     "elapsedDays": 15,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 259200000,
+     "4": 777600000
+    }
+   },
+   {
+    "now": 1768896900000,
+    "rating": 3,
+    "card": {
+     "due": 1769156100000,
+     "stability": 3.14932125,
+     "difficulty": 6.847235,
+     "elapsedDays": 0,
+     "scheduledDays": 3,
+     "reps": 5,
+     "lapses": 1,
+     "state": 2,
+     "lastReview": 1768896900000
+    },
+    "log": {
+     "rating": 3,
+     "state": 3,
+     "reviewedAt": 1768896900000,
+     "elapsedDays": 0,
+     "scheduledDays": 3
+    },
+    "preview": {
+     "1": 300000,
+     "2": 345600000,
+     "3": 432000000,
+     "4": 777600000
+    }
+   },
+   {
+    "now": 1769156100000,
+    "rating": 3,
+    "card": {
+     "due": 1769933700000,
+     "stability": 9.27778029,
+     "difficulty": 6.79498652,
+     "elapsedDays": 3,
+     "scheduledDays": 9,
+     "reps": 6,
+     "lapses": 1,
+     "state": 2,
+     "lastReview": 1769156100000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1769156100000,
+     "elapsedDays": 3,
+     "scheduledDays": 9
+    },
+    "preview": {
+     "1": 300000,
+     "2": 864000000,
+     "3": 950400000,
+     "4": 1296000000
+    }
+   }
+  ],
+  "mixed": [
+   {
+    "now": 1767254400000,
+    "rating": 3,
+    "card": {
+     "due": 1767255000000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 1,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254400000
+    },
+    "log": {
+     "rating": 3,
+     "state": 0,
+     "reviewedAt": 1767254400000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 345600000,
+     "4": 950400000
+    }
+   },
+   {
+    "now": 1767255000000,
+    "rating": 4,
+    "card": {
+     "due": 1768205400000,
+     "stability": 3.7145,
+     "difficulty": 4.2921225,
+     "elapsedDays": 0,
+     "scheduledDays": 11,
+     "reps": 2,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767255000000
+    },
+    "log": {
+     "rating": 4,
+     "state": 1,
+     "reviewedAt": 1767255000000,
+     "elapsedDays": 0,
+     "scheduledDays": 11
+    },
+    "preview": {
+     "1": 300000,
+     "2": 432000000,
+     "3": 604800000,
+     "4": 1209600000
+    }
+   },
+   {
+    "now": 1768205400000,
+    "rating": 2,
+    "card": {
+     "due": 1769069400000,
+     "stability": 10.45822616,
+     "difficulty": 5.18876,
+     "elapsedDays": 11,
+     "scheduledDays": 10,
+     "reps": 3,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1768205400000
+    },
+    "log": {
+     "rating": 2,
+     "state": 2,
+     "reviewedAt": 1768205400000,
+     "elapsedDays": 11,
+     "scheduledDays": 10
+    },
+    "preview": {
+     "1": 300000,
+     "2": 950400000,
+     "3": 1123200000,
+     "4": 1555200000
+    }
+   },
+   {
+    "now": 1769069400000,
+    "rating": 1,
+    "card": {
+     "due": 1769069700000,
+     "stability": 2.60021567,
+     "difficulty": 6.92727924,
+     "elapsedDays": 10,
+     "scheduledDays": 0,
+     "reps": 4,
+     "lapses": 1,
+     "state": 3,
+     "lastReview": 1769069400000
+    },
+    "log": {
+     "rating": 1,
+     "state": 2,
+     "reviewedAt": 1769069400000,
+     "elapsedDays": 10,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 259200000,
+     "4": 604800000
+    }
+   },
+   {
+    "now": 1769069700000,
+    "rating": 2,
+    "card": {
+     "due": 1769070300000,
+     "stability": 2.60021567,
+     "difficulty": 7.74222688,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 5,
+     "lapses": 1,
+     "state": 3,
+     "lastReview": 1769069700000
+    },
+    "log": {
+     "rating": 2,
+     "state": 3,
+     "reviewedAt": 1769069700000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 259200000,
+     "4": 604800000
+    }
+   },
+   {
+    "now": 1769070300000,
+    "rating": 3,
+    "card": {
+     "due": 1769329500000,
+     "stability": 2.60021567,
+     "difficulty": 7.66223365,
+     "elapsedDays": 0,
+     "scheduledDays": 3,
+     "reps": 6,
+     "lapses": 1,
+     "state": 2,
+     "lastReview": 1769070300000
+    },
+    "log": {
+     "rating": 3,
+     "state": 3,
+     "reviewedAt": 1769070300000,
+     "elapsedDays": 0,
+     "scheduledDays": 3
+    },
+    "preview": {
+     "1": 300000,
+     "2": 259200000,
+     "3": 345600000,
+     "4": 691200000
+    }
+   },
+   {
+    "now": 1769329500000,
+    "rating": 4,
+    "card": {
+     "due": 1770798300000,
+     "stability": 16.85381009,
+     "difficulty": 6.71504271,
+     "elapsedDays": 3,
+     "scheduledDays": 17,
+     "reps": 7,
+     "lapses": 1,
+     "state": 2,
+     "lastReview": 1769329500000
+    },
+    "log": {
+     "rating": 4,
+     "state": 2,
+     "reviewedAt": 1769329500000,
+     "elapsedDays": 3,
+     "scheduledDays": 17
+    },
+    "preview": {
+     "1": 300000,
+     "2": 1468800000,
+     "3": 1641600000,
+     "4": 1900800000
+    }
+   },
+   {
+    "now": 1770798300000,
+    "rating": 3,
+    "card": {
+     "due": 1774686300000,
+     "stability": 45.18565726,
+     "difficulty": 6.66689219,
+     "elapsedDays": 17,
+     "scheduledDays": 45,
+     "reps": 8,
+     "lapses": 1,
+     "state": 2,
+     "lastReview": 1770798300000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1770798300000,
+     "elapsedDays": 17,
+     "scheduledDays": 45
+    },
+    "preview": {
+     "1": 300000,
+     "2": 3974400000,
+     "3": 4060800000,
+     "4": 4320000000
+    }
+   }
+  ],
+  "late_reviews": [
+   {
+    "now": 1767254400000,
+    "rating": 3,
+    "card": {
+     "due": 1767255000000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 1,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254400000
+    },
+    "log": {
+     "rating": 3,
+     "state": 0,
+     "reviewedAt": 1767254400000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 345600000,
+     "4": 950400000
+    }
+   },
+   {
+    "now": 1767686700000,
+    "rating": 3,
+    "card": {
+     "due": 1768032300000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 5,
+     "scheduledDays": 4,
+     "reps": 2,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767686700000
+    },
+    "log": {
+     "rating": 3,
+     "state": 1,
+     "reviewedAt": 1767686700000,
+     "elapsedDays": 5,
+     "scheduledDays": 4
+    },
+    "preview": {
+     "1": 300000,
+     "2": 345600000,
+     "3": 604800000,
+     "4": 1036800000
+    }
+   },
+   {
+    "now": 1771143000000,
+    "rating": 3,
+    "card": {
+     "due": 1776586200000,
+     "stability": 63.08106757,
+     "difficulty": 5.1618,
+     "elapsedDays": 40,
+     "scheduledDays": 63,
+     "reps": 3,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1771143000000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1771143000000,
+     "elapsedDays": 40,
+     "scheduledDays": 63
+    },
+    "preview": {
+     "1": 300000,
+     "2": 5529600000,
+     "3": 5616000000,
+     "4": 5961600000
+    }
+   },
+   {
+    "now": 1788423300000,
+    "rating": 3,
+    "card": {
+     "due": 1820996100000,
+     "stability": 376.8019265,
+     "difficulty": 5.1618,
+     "elapsedDays": 200,
+     "scheduledDays": 377,
+     "reps": 4,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1788423300000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1788423300000,
+     "elapsedDays": 200,
+     "scheduledDays": 377
+    },
+    "preview": {
+     "1": 300000,
+     "2": 32572800000,
+     "3": 32659200000,
+     "4": 33004800000
+    }
+   }
+  ],
+  "early_reviews": [
+   {
+    "now": 1767254400000,
+    "rating": 3,
+    "card": {
+     "due": 1767255000000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 0,
+     "scheduledDays": 0,
+     "reps": 1,
+     "lapses": 0,
+     "state": 1,
+     "lastReview": 1767254400000
+    },
+    "log": {
+     "rating": 3,
+     "state": 0,
+     "reviewedAt": 1767254400000,
+     "elapsedDays": 0,
+     "scheduledDays": 0
+    },
+    "preview": {
+     "1": 300000,
+     "2": 600000,
+     "3": 345600000,
+     "4": 950400000
+    }
+   },
+   {
+    "now": 1767254700000,
+    "rating": 3,
+    "card": {
+     "due": 1767600300000,
+     "stability": 3.7145,
+     "difficulty": 5.1618,
+     "elapsedDays": 0,
+     "scheduledDays": 4,
+     "reps": 2,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767254700000
+    },
+    "log": {
+     "rating": 3,
+     "state": 1,
+     "reviewedAt": 1767254700000,
+     "elapsedDays": 0,
+     "scheduledDays": 4
+    },
+    "preview": {
+     "1": 300000,
+     "2": 345600000,
+     "3": 604800000,
+     "4": 1036800000
+    }
+   },
+   {
+    "now": 1767341400000,
+    "rating": 3,
+    "card": {
+     "due": 1767946200000,
+     "stability": 6.73106861,
+     "difficulty": 5.1618,
+     "elapsedDays": 1,
+     "scheduledDays": 7,
+     "reps": 3,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767341400000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1767341400000,
+     "elapsedDays": 1,
+     "scheduledDays": 7
+    },
+    "preview": {
+     "1": 300000,
+     "2": 604800000,
+     "3": 864000000,
+     "4": 1296000000
+    }
+   },
+   {
+    "now": 1767428100000,
+    "rating": 3,
+    "card": {
+     "due": 1768292100000,
+     "stability": 9.54969892,
+     "difficulty": 5.1618,
+     "elapsedDays": 1,
+     "scheduledDays": 10,
+     "reps": 4,
+     "lapses": 0,
+     "state": 2,
+     "lastReview": 1767428100000
+    },
+    "log": {
+     "rating": 3,
+     "state": 2,
+     "reviewedAt": 1767428100000,
+     "elapsedDays": 1,
+     "scheduledDays": 10
+    },
+    "preview": {
+     "1": 300000,
+     "2": 864000000,
+     "3": 1036800000,
+     "4": 1468800000
+    }
+   }
+  ]
+ }
+}

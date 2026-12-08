@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocabCatcher</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+</head>
+<body class="page words">
+  <main class="wrap">
+    <div class="row"><h1 data-i18n="wordsTitle"></h1><span class="spacer"></span><a href="review.html" data-i18n="popupReview"></a></div>
+    <div class="toolbar">
+      <input type="search" id="q" data-i18n-placeholder="wordsSearch" autocomplete="off">
+      <button class="btn secondary" id="export" data-i18n="wordsExport"></button>
+    </div>
+    <p class="muted" id="count"></p>
+    <ul id="list"></ul>
+    <p class="empty muted hidden" id="empty" data-i18n="wordsEmpty"></p>
+  </main>
+  <script src="../lib/ext.js"></script>
+  <script src="../lib/fsrs.js"></script>
+  <script src="words.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+{
+  "extName": {
+    "message": "VocabCatcher"
+  },
+  "extDescription": {
+    "message": "Tra từ tiếng Anh ngay khi đọc, lưu kèm câu gốc và ôn lại bằng flashcard."
+  },
+  "save": {
+    "message": "Lưu"
+  },
+  "saved": {
+    "message": "Đã lưu"
+  },
+  "saving": {
+    "message": "Đang lưu…"
+  },
+  "notFound": {
+    "message": "Chưa có trong từ điển"
+  },
+  "formOf": {
+    "message": "dạng: $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "limitReached": {
+    "message": "Bản miễn phí đã đủ 50 từ. Mở VocabCatcher để nâng cấp."
+  },
+  "saveFailed": {
+    "message": "Chưa lưu được. Thử lại nhé."
+  },
+  "savedOffline": {
+    "message": "Đã lưu. Sẽ đồng bộ với app sau."
+  },
+  "speak": {
+    "message": "Phát âm"
+  },
+  "close": {
+    "message": "Đóng"
+  },
+  "popupEnabledHere": {
+    "message": "Tra từ trên trang này"
+  },
+  "popupTrigger": {
+    "message": "Cách tra"
+  },
+  "popupTriggerSelection": {
+    "message": "Bôi đen từ"
+  },
+  "popupTriggerDblclick": {
+    "message": "Chạm đúp vào từ"
+  },
+  "popupSavedToday": {
+    "message": "Lưu hôm nay"
+  },
+  "popupDue": {
+    "message": "Cần ôn"
+  },
+  "popupTotal": {
+    "message": "Tổng số từ"
+  },
+  "popupStreak": {
+    "message": "Ngày liên tiếp"
+  },
+  "popupOpenApp": {
+    "message": "Mở VocabCatcher"
+  },
+  "popupReview": {
+    "message": "Ôn tập"
+  },
+  "popupWords": {
+    "message": "Từ của tôi"
+  },
+  "popupPending": {
+    "message": "$VALUE$ mục chờ đồng bộ",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNoPage": {
+    "message": "Mở một trang web để tra từ."
+  },
+  "reviewTitle": {
+    "message": "Ôn tập"
+  },
+  "reviewShow": {
+    "message": "Xem đáp án"
+  },
+  "reviewAgain": {
+    "message": "Lại"
+  },
+  "reviewHard": {
+    "message": "Khó"
+  },
+  "reviewGood": {
+    "message": "Được"
+  },
+  "reviewEasy": {
+    "message": "Dễ"
+  },
+  "reviewDone": {
+    "message": "Xong rồi, hẹn gặp lại sau!"
+  },
+  "reviewDoneHint": {
+    "message": "Từ mới sẽ xuất hiện ở đây sau khi bạn lưu chúng lúc đọc web."
+  },
+  "reviewLeft": {
+    "message": "Còn $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "reviewSource": {
+    "message": "Nguồn"
+  },
+  "wordsTitle": {
+    "message": "Từ của tôi"
+  },
+  "wordsSearch": {
+    "message": "Tìm kiếm"
+  },
+  "wordsEmpty": {
+    "message": "Chưa có từ nào. Bôi đen một từ trên trang bất kỳ để bắt đầu."
+  },
+  "wordsExport": {
+    "message": "Xuất CSV"
+  },
+  "wordsDelete": {
+    "message": "Xoá"
+  },
+  "wordsDeleteConfirm": {
+    "message": "Xoá \"$VALUE$\"?",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wordsNote": {
+    "message": "Ghi chú"
+  },
+  "wordsDue": {
+    "message": "ôn sau $VALUE$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wordsDueNow": {
+    "message": "cần ôn"
+  },
+  "wordsNew": {
+    "message": "mới"
+  },
+  "alsoFormOf": {
+    "message": "Cũng là dạng của “$VALUE$” →",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  }
+}
