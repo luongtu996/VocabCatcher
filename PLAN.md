@@ -257,7 +257,9 @@ Bong bóng hiển thị từ gốc, kèm dòng nhỏ "từ dạng: running" nế
 
 **Yêu cầu dữ liệu:** khoảng 30.000 từ thông dụng nhất. Mỗi từ có phiên âm IPA, loại từ và 1–3 nghĩa tiếng Việt ngắn.
 
-**Nguồn ứng viên (phải kiểm tra giấy phép trước khi dùng):**
+> **Đã đánh giá (2026-12-08):** xem [docs/dictionary-evaluation.md](docs/dictionary-evaluation.md). Chọn Wiktionary tiếng Việt làm nguồn chính (80,3% top 30k từ, 97,4% top 2k), ghép Wiktionary tiếng Anh (lên 82,2%) và CMUdict cho phát âm (94,6%). Gói nén dưới 1 MB. Còn mở: xác nhận chuỗi giấy phép FVDP → GFDL → CC BY-SA, và xếp lại nghĩa cho các từ thông dụng.
+
+**Nguồn ứng viên ban đầu (phải kiểm tra giấy phép trước khi dùng):**
 
 | Nguồn | Nội dung | Giấy phép | Ghi chú |
 |---|---|---|---|
@@ -440,7 +442,7 @@ Quy tắc:
 
 ### Giai đoạn 0 – Chuẩn bị (1–2 ngày)
 - [ ] Kiểm tra đối thủ trên App Store (từ khoá: vocabulary, dictionary safari extension, learn english words).
-- [ ] Đánh giá nguồn từ điển: độ phủ tiếng Việt và giấy phép (mục 6.4).
+- [x] Đánh giá nguồn từ điển: độ phủ tiếng Việt và giấy phép (mục 6.4, [báo cáo](docs/dictionary-evaluation.md)).
 - [ ] Chốt tên app và bundle ID, kiểm tra tên còn trống trên App Store.
 - [ ] Đăng ký Apple Developer Program (99 USD/năm).
 - [ ] Thiết lập repo: ESLint, Prettier, Vitest, GitHub Actions chạy test JS.
@@ -616,7 +618,8 @@ Không dùng analytics, nên đo bằng dữ liệu App Store Connect và phản
 ## 16. Câu hỏi còn mở
 
 - [ ] Có Mac để làm từ giai đoạn 2 không? Nếu chưa, kế hoạch mượn/thuê thế nào?
-- [ ] Chốt nguồn từ điển nào sau khi đánh giá ở giai đoạn 0?
+- [x] Chốt nguồn từ điển: Wiktionary tiếng Việt + Wiktionary tiếng Anh + CMUdict (xem [docs/dictionary-evaluation.md](docs/dictionary-evaluation.md)).
+- [ ] Xác nhận pháp lý cho dữ liệu gốc FVDP khi dùng thương mại theo CC BY-SA.
 - [ ] Tên chính thức: giữ "VocabCatcher" hay đổi tên dễ tìm hơn trên App Store (ví dụ có chữ "IELTS" hoặc "Vocabulary")?
 - [ ] Hỗ trợ iPad ngay từ 1.0 hay để sau?
 - [ ] Bản miễn phí giới hạn 50 từ có quá chặt hay quá lỏng? Kiểm chứng bằng TestFlight.
