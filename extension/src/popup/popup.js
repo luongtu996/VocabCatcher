@@ -42,10 +42,14 @@
   // Actions: the iOS app owns review on Safari; elsewhere the extension's own pages do.
   if (state.hasApp) {
     $('openApp').classList.remove('hidden');
-    $('openApp').addEventListener('click', (e) => {
+    $('openApp').addEventListener('click', async (e) => {
       e.preventDefault();
-      api.tabs.create({ url: 'vocabcatcher://review' });
-      window.close();
+      try {
+        await api.tabs.create({ url: 'vocabcatcher://review' });
+        window.close();
+      } catch (_) {
+        window.location.href = 'vocabcatcher://review'; // some Safari versions refuse custom schemes in tabs.create
+      }
     });
   } else {
     const open = (page) => {

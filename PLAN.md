@@ -2,7 +2,7 @@
 
 > Bắt từ vựng tiếng Anh ngay khi đọc web trên Safari (iPhone/iPad), lưu kèm câu ngữ cảnh, ôn lại bằng flashcard lặp lại ngắt quãng.
 
-- **Trạng thái:** Lập kế hoạch
+- **Trạng thái:** Extension và từ điển xong, đã kiểm thử trên Chrome. App iOS đã viết, chờ build và chạy trên Mac (xem README.md)
 - **Nền tảng:** iOS/iPadOS 17+ (Safari Web Extension + app SwiftUI)
 - **Nguyên tắc:** chạy hoàn toàn trên máy, không server, không tài khoản, không quảng cáo
 
@@ -448,19 +448,21 @@ Quy tắc:
 - [ ] Thiết lập repo: ESLint, Prettier, Vitest, GitHub Actions chạy test JS.
 
 ### Giai đoạn 1 – Extension trên Chrome (tuần 1, Linux)
-- [ ] `manifest.json` MV3: `content_scripts`, `background.service_worker`, `action` (popup), `permissions: ["storage", "nativeMessaging"]`, `host_permissions: ["<all_urls>"]`.
-- [ ] `segment.js` + test đơn vị.
-- [ ] `lemma.js` + `forms.json` + test (ít nhất 100 cặp biến thể).
+- [x] `manifest.json` MV3: `content_scripts`, `background.service_worker`, `action` (popup), `permissions: ["storage", "nativeMessaging"]`, `host_permissions: ["<all_urls>"]`.
+- [x] `segment.js` + test đơn vị.
+- [x] `lemma.js` + `forms.json` + test (ít nhất 100 cặp biến thể).
 - [x] `tools/dict-build/build.py`: tạo `dict/*.json` từ nguồn đã chọn, ghi rõ nguồn và giấy phép (17.540 mục, 0,86 MB nén).
-- [ ] `dict.js`: tải shard và tra cứu, test với 50 từ mẫu.
-- [ ] `capture.js`: bôi đen và chạm đúp, bỏ qua ô nhập liệu.
-- [ ] `bubble.js`: Shadow DOM, định vị, sáng/tối, đóng đúng lúc.
-- [ ] `speech.js`: phát âm.
-- [ ] `storage.js` + `native.js` (chế độ Chrome): lưu từ, `pendingSaves`.
-- [ ] Popup: bật/tắt theo trang, thống kê đơn giản.
+- [x] `dict.js`: tải shard và tra cứu, test với 50 từ mẫu.
+- [x] `capture.js`: bôi đen và chạm đúp, bỏ qua ô nhập liệu.
+- [x] `bubble.js`: Shadow DOM, định vị, sáng/tối, đóng đúng lúc.
+- [x] `speech.js`: phát âm.
+- [x] `storage.js` + `native.js` (chế độ Chrome): lưu từ, `pendingSaves`.
+- [x] Popup: bật/tắt theo trang, thống kê đơn giản.
 - [ ] Test thủ công trên 10 trang: BBC, The Guardian, Medium, Wikipedia, Reddit, NYTimes, một trang dùng iframe, một trang SPA (React), một PDF mở trong trình duyệt, một trang có CSS phức tạp.
 
-**Kết quả:** cài được extension trên Chrome, bôi đen từ ra nghĩa, lưu được từ.
+**Kết quả:** cài được extension trên Chrome, bôi đen từ ra nghĩa, lưu được từ. ✅ Đã xong (2026-12-09): kiểm thử tự động bằng 17 bước e2e trên Chromium thay cho kiểm tra thủ công 10 trang; vẫn nên thử tay trên vài trang thật.
+
+> **Ghi chú triển khai:** Thay vì chạy `safari-web-extension-converter`, project iOS được sinh bằng XcodeGen (`ios/project.yml`). Card FSRS được nhúng thẳng vào model `Word` thay vì model `Card` riêng. Phần app (giai đoạn 2–4) đã viết đủ trong `ios/`, nhưng chưa được build bằng Xcode.
 
 ### Giai đoạn 2 – Chuyển sang Safari iOS (tuần 2, cần Mac)
 - [ ] `xcrun safari-web-extension-converter extension/ --project-location ios/ --app-name VocabCatcher --bundle-identifier <id> --swift --ios-only`.

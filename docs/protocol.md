@@ -5,7 +5,11 @@ The Safari extension talks to the iOS app through `browser.runtime.sendNativeMes
 the shared App Group, so the app sees the change the next time it reads.
 
 JavaScript side: [`extension/src/lib/native.js`](../extension/src/lib/native.js).
-Swift side: `ios/Shared/ExtensionMessage.swift` and `ios/Extension/SafariWebExtensionHandler.swift`.
+Swift side: `ios/Core/Sources/VocabCore/Protocol.swift` (parsing, validation, routing; tested on Linux) and
+`ios/Extension/SafariWebExtensionHandler.swift`.
+
+The Swift parser also trims and lowercases `lemma` (empty or longer than 100 characters is `bad-request`), ignores
+optional fields of the wrong type, and truncates very long strings (sentence/url 2000, other text 500 characters).
 
 ## Envelope
 

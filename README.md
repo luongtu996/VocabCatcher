@@ -1,31 +1,81 @@
 # VocabCatcher
 
-Bắt từ vựng tiếng Anh ngay khi đọc web trên Safari (iPhone/iPad), lưu kèm câu ngữ cảnh, ôn lại bằng flashcard lặp lại ngắt quãng (FSRS).
+Bắt từ vựng tiếng Anh ngay khi đọc web, lưu kèm câu gốc, ôn lại bằng flashcard lặp lại ngắt quãng (FSRS).
 
-- Bôi đen hoặc chạm đúp vào từ → bong bóng hiện nghĩa Anh–Việt, phiên âm, phát âm.
-- Lưu từ kèm câu gốc và nguồn.
-- Ôn hằng ngày trong app, có thông báo nhắc.
-- Chạy hoàn toàn trên máy: không server, không tài khoản, không quảng cáo.
+- Bôi đen một từ trên trang → bong bóng hiện nghĩa Anh–Việt, phiên âm IPA, nút phát âm và nút **Lưu**.
+- Từ dạng biến thể được đưa về từ gốc (`went` → go, `geese` → goose). Với từ có nghĩa riêng như `running`, bong bóng có thêm nút chuyển sang `run`.
+- Ôn hằng ngày: mặt trước là câu gốc có chỗ trống, mặt sau là nghĩa, phiên âm và nguồn.
+- Chạy hoàn toàn trên máy: không server, không tài khoản, không quảng cáo, không analytics ([chính sách](docs/privacy.md)).
 
 ## Trạng thái
 
-Đang lập kế hoạch. Xem [PLAN.md](PLAN.md) để biết kiến trúc, lộ trình và đầu việc chi tiết.
+| Phần | Trạng thái | Đã kiểm tra |
+|---|---|---|
+| Từ điển offline ([`tools/dict-build`](tools/dict-build/README.md)) | ✅ 17.540 mục, phủ 82,3% top 30k từ, 0,86 MB nén | 21 test Python |
+| Extension ([`extension/`](extension)) cho Chrome và Safari | ✅ Bong bóng tra từ, lưu, popup, trang ôn tập và danh sách từ (dùng trên Chrome) | 19 unit test + 17 bước e2e trên Chromium thật |
+| Lõi Swift ([`ios/Core`](ios/Core)): FSRS, giao thức, lịch ôn | ✅ | 20 test `swift test` trên Linux. FSRS khớp từng bước với bản JS |
+| App iOS ([`ios/`](ios/README.md)): SwiftUI, SwiftData, StoreKit 2, Safari handler | ⚠️ Đã viết đủ, **chưa build bằng Xcode** (chỉ có Linux) | Cú pháp Swift đã kiểm tra. Cần build và chạy trên Mac |
 
-## Cấu trúc (dự kiến)
+Kế hoạch tổng thể: [PLAN.md](PLAN.md). Giao thức extension ↔ app: [docs/protocol.md](docs/protocol.md). Đánh giá từ điển: [docs/dictionary-evaluation.md](docs/dictionary-evaluation.md).
 
-| Thư mục | Nội dung |
-|---|---|
-| `extension/` | WebExtension (Manifest V3) dùng chung cho Chrome và Safari |
-| `tools/dict-build/` | Script dựng từ điển offline từ nguồn mở |
-| `tests/` | Unit test JS và trang HTML mẫu |
-| `ios/` | Project Xcode: app SwiftUI + Safari Web Extension |
-| `docs/` | Tài liệu App Store, quyền riêng tư |
-
-## Phát triển
-
-Giai đoạn 1 (extension) làm được trên Linux bằng Chrome:
+## Chạy thử trên Chrome (không cần Mac)
 
 1. Mở `chrome://extensions`, bật **Developer mode**.
 2. Bấm **Load unpacked**, chọn thư mục `extension/`.
+3. Mở một bài báo tiếng Anh, bôi đen một từ.
+4. Bấm icon VocabCatcher trên thanh công cụ để xem thống kê, mở **Ôn tập** hoặc **Từ của tôi**.
 
-Từ giai đoạn 2 cần Mac có Xcode để chuyển sang Safari iOS.
+Trên Chrome, từ đã lưu nằm trong `chrome.storage.local` của extension. Trên Safari iOS, từ được lưu vào app.
+
+## Chạy trên iPhone (cần Mac + Xcode)
+
+Xem [ios/README.md](ios/README.md). Tóm tắt:
+
+```bash
+brew install xcodegen
+```
+
+```bash
+cd ios && xcodegen generate && open VocabCatcher.xcodeproj
+```
+
+Trước khi build, sửa `APP_BUNDLE_ID`, `APP_GROUP_ID` và `DEVELOPMENT_TEAM` ở đầu `ios/project.yml`. Sau khi cài app lên máy, bật extension: Safari → menu trang → **Manage Extensions** → VocabCatcher (iOS 18), hoặc Settings → Safari → Extensions (iOS 17).
+
+## Kiểm thử
+
+```bash
+npm install
+```
+
+```bash
+npm test
+```
+
+```bash
+npm run test:e2e
+```
+
+```bash
+python3 -I -m unittest discover -s tools/dict-build -p 'test_*.py'
+```
+
+```bash
+cd ios/Core && swift test
+```
+
+`npm run test:e2e` cần Chromium của Playwright (`npx playwright-core install chromium`). Ảnh chụp màn hình được lưu ở `tests/e2e/screenshots/`. CI chạy toàn bộ các bước trên qua GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+
+## Cấu trúc
+
+| Thư mục | Nội dung |
+|---|---|
+| `extension/` | WebExtension Manifest V3 dùng chung Chrome và Safari: `src/lib` (tách từ, đưa về từ gốc, tra từ điển, FSRS, lưu trữ, cầu nối native), `src/content` (bắt từ, bong bóng), `src/background`, `src/popup`, `src/pages` (ôn tập, danh sách từ), `dict/` (từ điển đã dựng), `_locales/` (en, vi) |
+| `ios/` | App SwiftUI, Safari handler, lõi Swift `VocabCore`, spec XcodeGen |
+| `tools/dict-build/` | Dựng và đánh giá từ điển từ Wiktionary, CMUdict, wordfreq |
+| `tests/` | Unit test JS, e2e Playwright, dữ liệu mẫu FSRS dùng chung JS/Swift, script render icon |
+| `design/` | Icon gốc (SVG) và icon app 1024 px |
+| `docs/` | Giao thức, chính sách quyền riêng tư, đánh giá từ điển |
+
+## Giấy phép dữ liệu
+
+Dữ liệu từ điển trong `extension/dict/` theo **CC BY-SA 4.0** (xem [ATTRIBUTION.md](extension/dict/ATTRIBUTION.md)). Nguồn gốc FVDP của phần lớn nghĩa Anh–Việt cần xác nhận pháp lý trước khi bán bản Pro (xem [đánh giá](docs/dictionary-evaluation.md#4-giấy-phép-điểm-cần-xác-nhận)).
