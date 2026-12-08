@@ -125,8 +125,8 @@ Kích thước ước tính: dưới 1 MB khi nén cho 30.000 mục. Chia shard 
 ## 6. Việc tiếp theo
 
 - [ ] Hỏi ý kiến pháp lý về chuỗi giấy phép FVDP → GFDL → CC BY-SA (mục 4). Nếu cần, gửi email cho Hồ Ngọc Đức xin xác nhận dùng thương mại theo CC BY-SA.
-- [ ] Viết `build.py`: ghép ba nguồn, đưa về từ gốc, chuyển ARPAbet sang IPA, xuất shard.
-- [ ] Viết bộ đọc cho định dạng trang ngắn kiểu cũ (`table`, `new`, `eat`...) hoặc soạn tay khoảng 100 từ chức năng.
+- [x] Viết `build.py`: ghép ba nguồn, đưa về từ gốc, chuyển ARPAbet sang IPA, xuất shard. Kết quả: 17.540 mục, phủ 82,3% top 30.000, 98% mục có IPA, 2,69 MB (0,86 MB nén).
+- [x] Từ thông dụng bị trống (`table`, `new`, `which`...): lấy từ Wiktionary tiếng Anh. Các từ còn thiếu (`off`, `yourself`, `found`...) soạn tay trong `tools/dict-build/overrides.json`.
 - [ ] Thử chỉnh nghĩa bằng LLM trên 200 từ, chấm tay, rồi quyết định có làm cho cả 10.000 từ hay không.
 - [ ] Tạo repo công khai cho bộ dữ liệu, kèm `LICENSE` CC BY-SA 4.0 và danh sách nguồn.
 - [ ] Màn Giới thiệu trong app: ghi nguồn đầy đủ.

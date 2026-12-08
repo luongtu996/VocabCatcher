@@ -451,7 +451,7 @@ Quy tắc:
 - [ ] `manifest.json` MV3: `content_scripts`, `background.service_worker`, `action` (popup), `permissions: ["storage", "nativeMessaging"]`, `host_permissions: ["<all_urls>"]`.
 - [ ] `segment.js` + test đơn vị.
 - [ ] `lemma.js` + `forms.json` + test (ít nhất 100 cặp biến thể).
-- [ ] `tools/dict-build/build.py`: tạo `dict/*.json` từ nguồn đã chọn, ghi rõ nguồn và giấy phép.
+- [x] `tools/dict-build/build.py`: tạo `dict/*.json` từ nguồn đã chọn, ghi rõ nguồn và giấy phép (17.540 mục, 0,86 MB nén).
 - [ ] `dict.js`: tải shard và tra cứu, test với 50 từ mẫu.
 - [ ] `capture.js`: bôi đen và chạm đúp, bỏ qua ô nhập liệu.
 - [ ] `bubble.js`: Shadow DOM, định vị, sáng/tối, đóng đúng lúc.

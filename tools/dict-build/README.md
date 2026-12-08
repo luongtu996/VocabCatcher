@@ -25,6 +25,46 @@ Danh sách tần suất wordfreq (cần `pip install wordfreq` trong một venv)
 python -c 'from wordfreq import top_n_list; open("wordfreq_en_60k.txt","w").write("\n".join(top_n_list("en", 60000)))'
 ```
 
+## Dựng từ điển
+
+```bash
+python3 -I tools/dict-build/build.py            # mặc định: phủ top 30.000 từ, ghi vào extension/dict/
+python3 -I -m unittest discover -s tools/dict-build -p 'test_*.py'
+```
+
+Kết quả trong `extension/dict/`:
+
+| File | Nội dung |
+|---|---|
+| `a.json` … `z.json`, `_.json` | Mục từ, chia theo chữ cái đầu |
+| `forms.json` | Biến thể → từ gốc, chỉ những trường hợp quy tắc hậu tố trong `lemma.js` không tự suy ra được (`geese → goose`, `neighbors → neighbour`) |
+| `meta.json` | Phiên bản, số mục, độ phủ, nguồn, giấy phép |
+| `ATTRIBUTION.md` | Ghi nguồn theo CC BY-SA 4.0 |
+
+Định dạng một mục:
+
+```json
+"resilient": {
+  "r": 14758,                       // hạng tần suất (wordfreq), nhỏ = phổ biến
+  "i": "rɪˈzɪljənt",                // IPA, không có dấu /…/
+  "s": [["adj", ["Bật nảy; co giãn, đàn hồi", "…"]]],   // tối đa 3 loại từ × 3 nghĩa
+  "o": "en"                         // chỉ có khi nguồn không phải Wiktionary tiếng Việt: "en" hoặc "ov"
+}
+```
+
+Thứ tự ưu tiên nguồn: `overrides.json` → Wiktionary tiếng Việt → Wiktionary tiếng Anh. Phát âm: CMUdict (đổi ARPAbet sang IPA) → Wiktionary.
+
+### Bổ sung từ còn thiếu
+
+Sau mỗi lần build, `out/missing.txt` liệt kê các từ thông dụng chưa có nghĩa (kèm hạng tần suất). Phần lớn là tên riêng và chữ viết tắt, không cần thêm. Với từ thật sự cần, thêm vào [`overrides.json`](overrides.json):
+
+```json
+"lifestyle": {"s": [["n", ["Lối sống, phong cách sống"]]]},
+"organisation": {"see": "organization"}
+```
+
+`{"see": …}` dùng cho cách viết khác hoặc dạng biến thể trỏ về một mục có sẵn.
+
 ## Chạy đánh giá
 
 ```bash

@@ -1,0 +1,50 @@
+{
+  "version": "2026-12-08",
+  "entries": 17540,
+  "forms": 56,
+  "coverage_top": 30000,
+  "covered_in_top": 24686,
+  "shards": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h",
+    "i",
+    "j",
+    "k",
+    "l",
+    "m",
+    "n",
+    "o",
+    "p",
+    "q",
+    "r",
+    "s",
+    "t",
+    "u",
+    "v",
+    "w",
+    "x",
+    "y",
+    "z"
+  ],
+  "bytes": 2687107,
+  "sources": {
+    "vi": "Vietnamese Wiktionary via kaikki.org (CC BY-SA 4.0 / GFDL), largely from the Free Vietnamese Dictionary Project",
+    "en": "English Wiktionary translation tables via kaikki.org (CC BY-SA 4.0 / GFDL)",
+    "ov": "VocabCatcher hand-written overrides (CC BY-SA 4.0)",
+    "ipa": "CMU Pronouncing Dictionary (BSD-style), Wiktionary",
+    "rank": "wordfreq (CC BY-SA 4.0 data)"
+  },
+  "license": "CC BY-SA 4.0",
+  "stats": {
+    "with_ipa": 17199,
+    "source_vi": 16870,
+    "source_en": 614,
+    "source_ov": 56
+  }
+}
