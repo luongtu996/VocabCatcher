@@ -13,7 +13,7 @@ Bắt từ vựng tiếng Anh ngay khi đọc web, lưu kèm câu gốc, ôn l�
 | Phần | Trạng thái | Đã kiểm tra |
 |---|---|---|
 | Từ điển offline ([`tools/dict-build`](tools/dict-build/README.md)) | ✅ 17.540 mục, phủ 82,3% top 30k từ, 0,86 MB nén | 21 test Python |
-| Extension ([`extension/`](extension)) cho Chrome và Safari | ✅ Bong bóng tra từ, lưu, popup, trang ôn tập và danh sách từ (dùng trên Chrome) | 21 unit test + 21 bước e2e trên Chromium thật |
+| Extension ([`extension/`](extension)) cho Chrome và Safari | ✅ Bong bóng tra từ, lưu, popup, trang ôn tập và danh sách từ (dùng trên Chrome) | 22 unit test + 23 bước e2e trên Chromium thật, chạy cả bản gốc và bản đóng gói cho Chrome Web Store |
 | Lõi Swift ([`ios/Core`](ios/Core)): FSRS, giao thức, lịch ôn | ✅ | 20 test `swift test` trên Linux. FSRS khớp từng bước với bản JS |
 | App iOS ([`ios/`](ios/README.md)): SwiftUI, SwiftData, StoreKit 2, Safari handler | ⚠️ Đã viết đủ, **chưa build bằng Xcode** (chỉ có Linux) | Cú pháp Swift đã kiểm tra. Cần build và chạy trên Mac |
 
@@ -21,7 +21,7 @@ Kế hoạch tổng thể: [PLAN.md](PLAN.md). Giao thức extension ↔ app: [d
 
 ## Cài trên Chrome (không cần Mac)
 
-Hướng dẫn đầy đủ: [docs/install-chrome.md](docs/install-chrome.md). Tóm tắt:
+Hướng dẫn đầy đủ: [docs/install-chrome.md](docs/install-chrome.md). Đưa lên Chrome Web Store: [docs/chrome-web-store.md](docs/chrome-web-store.md). Tóm tắt:
 
 1. Mở `chrome://extensions`, bật **Developer mode**.
 2. Bấm **Load unpacked**, chọn thư mục `extension/`.
@@ -59,6 +59,10 @@ npm run test:e2e
 ```
 
 ```bash
+npm run test:e2e:chrome
+```
+
+```bash
 python3 -I -m unittest discover -s tools/dict-build -p 'test_*.py'
 ```
 
@@ -76,9 +80,17 @@ cd ios/Core && swift test
 | `ios/` | App SwiftUI, Safari handler, lõi Swift `VocabCore`, spec XcodeGen |
 | `tools/dict-build/` | Dựng và đánh giá từ điển từ Wiktionary, CMUdict, wordfreq |
 | `tests/` | Unit test JS, e2e Playwright, dữ liệu mẫu FSRS dùng chung JS/Swift, script render icon |
-| `design/` | Icon gốc (SVG) và icon app 1024 px |
-| `docs/` | Giao thức, chính sách quyền riêng tư, đánh giá từ điển |
+| `design/` | Icon gốc (SVG), icon app 1024 px, ảnh cho Chrome Web Store (`store/`) |
+| `docs/` | Hướng dẫn cài, đưa lên Chrome Web Store, giao thức, chính sách quyền riêng tư, đánh giá từ điển |
 
-## Giấy phép dữ liệu
+## Đóng gói cho Chrome Web Store
 
-Dữ liệu từ điển trong `extension/dict/` theo **CC BY-SA 4.0** (xem [ATTRIBUTION.md](extension/dict/ATTRIBUTION.md)). Nguồn gốc FVDP của phần lớn nghĩa Anh–Việt cần xác nhận pháp lý trước khi bán bản Pro (xem [đánh giá](docs/dictionary-evaluation.md#4-giấy-phép-điểm-cần-xác-nhận)).
+```bash
+npm run package
+```
+
+Tạo `dist/VocabCatcher-chrome-<phiên bản>.zip` (đã bỏ quyền `nativeMessaging` chỉ dùng cho Safari). Ảnh cho trang Store nằm ở `design/store/`, chụp lại bằng `npm run store:assets`. Các bước và nội dung điền sẵn: [docs/chrome-web-store.md](docs/chrome-web-store.md).
+
+## Giấy phép
+
+Mã nguồn theo giấy phép **MIT** ([LICENSE](LICENSE)). Dữ liệu từ điển trong `extension/dict/` theo **CC BY-SA 4.0** (xem [ATTRIBUTION.md](extension/dict/ATTRIBUTION.md)). Nguồn gốc FVDP của phần lớn nghĩa Anh–Việt cần xác nhận pháp lý trước khi bán bản Pro (xem [đánh giá](docs/dictionary-evaluation.md#4-giấy-phép-điểm-cần-xác-nhận)).

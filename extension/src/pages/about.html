@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VocabCatcher</title>
+  <link rel="stylesheet" href="../ui/ui.css">
+</head>
+<body class="page about">
+  <main class="wrap">
+    <div class="row">
+      <img src="../../icons/icon-64.png" alt="" width="40" height="40" class="logo">
+      <div><h1>VocabCatcher</h1><span class="muted" id="version"></span></div>
+    </div>
+
+    <p data-i18n="aboutIntro"></p>
+
+    <section class="card">
+      <h2 data-i18n="aboutPrivacyTitle"></h2>
+      <p data-i18n="aboutPrivacy"></p>
+      <a href="https://github.com/luongtu996/VocabCatcher/blob/main/docs/privacy.md" target="_blank" rel="noopener" data-i18n="aboutPrivacyLink"></a>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="aboutDictTitle"></h2>
+      <p><span id="dictStats"></span>
+        <span data-i18n="aboutDictLicence"></span>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+      <ul class="sources">
+        <li><a href="https://vi.wiktionary.org" target="_blank" rel="noopener">Wiktionary tiếng Việt</a>
+          <span class="muted">– CC BY-SA 4.0 / GFDL, via <a href="https://kaikki.org/viwiktionary/" target="_blank" rel="noopener">kaikki.org</a>.
+          <span data-i18n="aboutFvdp"></span>
+          <a href="https://vi.wiktionary.org/wiki/Wiktionary:Nguồn_gốc/FVDP" target="_blank" rel="noopener">FVDP</a></span></li>
+        <li><a href="https://en.wiktionary.org" target="_blank" rel="noopener">English Wiktionary</a>
+          <span class="muted">– CC BY-SA 4.0 / GFDL, via kaikki.org.</span></li>
+        <li><a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noopener">CMU Pronouncing Dictionary</a>
+          <span class="muted">– © 1993–2015 Carnegie Mellon University, BSD.</span></li>
+        <li><a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener">wordfreq</a>
+          <span class="muted">– CC BY-SA 4.0.</span></li>
+      </ul>
+      <p class="muted small" data-i18n="aboutDictChanges"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="aboutCodeTitle"></h2>
+      <p><span data-i18n="aboutCode"></span>
+        <a href="https://github.com/luongtu996/VocabCatcher" target="_blank" rel="noopener">github.com/luongtu996/VocabCatcher</a></p>
+      <p class="muted small" data-i18n="aboutVoices"></p>
+    </section>
+  </main>
+  <script src="../lib/ext.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>

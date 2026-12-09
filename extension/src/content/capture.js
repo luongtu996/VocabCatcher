@@ -139,7 +139,9 @@
 
   /** A multi-word selection: list its words with short meanings; each can be opened or saved. */
   async function lookupPassage(range, selected) {
-    const rect = rectFor(range);
+    // The whole selection, so the list opens below (or above) the passage instead of covering it.
+    const b = range.getBoundingClientRect();
+    const rect = { left: b.left, top: b.top, bottom: b.bottom, width: b.width, height: b.height };
     const key = `passage:${selected.length}:${selected.slice(0, 40)}@${Math.round(rect.left)},${Math.round(rect.top)}`;
     if (key === lastKey && bubble.isOpen()) return;
     lastKey = key;

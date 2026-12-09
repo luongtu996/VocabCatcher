@@ -11,6 +11,12 @@
     if (u.protocol === 'http:' || u.protocol === 'https:') host = u.hostname;
   } catch (_) { /* no page */ }
 
+  $('about').addEventListener('click', (e) => {
+    e.preventDefault();
+    api.tabs.create({ url: api.runtime.getURL('src/pages/about.html') });
+    window.close();
+  });
+
   const state = await ask('STATE');
   if (!state.ok) return;
   const s = state.stats;

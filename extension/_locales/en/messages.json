@@ -222,5 +222,60 @@
   },
   "translateFailed": {
     "message": "Could not translate. Try again."
+  },
+  "popupAbout": {
+    "message": "About & dictionary sources"
+  },
+  "aboutVersion": {
+    "message": "Version $V1$",
+    "placeholders": {
+      "v1": {
+        "content": "$1"
+      }
+    }
+  },
+  "aboutIntro": {
+    "message": "Look up English words while you read, save them with their sentence and review them with spaced repetition. Free, no account, no ads."
+  },
+  "aboutPrivacyTitle": {
+    "message": "Privacy"
+  },
+  "aboutPrivacy": {
+    "message": "VocabCatcher collects no data. Words you save stay in your browser and are never sent anywhere."
+  },
+  "aboutPrivacyLink": {
+    "message": "Privacy policy"
+  },
+  "aboutDictTitle": {
+    "message": "Dictionary data"
+  },
+  "aboutDictStats": {
+    "message": "$V1$ entries, built $V2$.",
+    "placeholders": {
+      "v1": {
+        "content": "$1"
+      },
+      "v2": {
+        "content": "$2"
+      }
+    }
+  },
+  "aboutDictLicence": {
+    "message": "The English–Vietnamese dictionary is licensed under"
+  },
+  "aboutFvdp": {
+    "message": "Most English–Vietnamese entries come from the Free Vietnamese Dictionary Project:"
+  },
+  "aboutDictChanges": {
+    "message": "Changes: entries were filtered to frequent words, meanings cleaned and shortened, word forms linked to their base word, pronunciations converted to IPA. You may reuse the dictionary data under the same licence."
+  },
+  "aboutCodeTitle": {
+    "message": "Open source"
+  },
+  "aboutCode": {
+    "message": "The extension code is open source under the MIT licence:"
+  },
+  "aboutVoices": {
+    "message": "Pronunciation uses the voices built into your system."
   }
 }

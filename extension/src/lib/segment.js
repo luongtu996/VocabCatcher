@@ -23,9 +23,14 @@
     return null;
   }
 
-  /** The trimmed sentence containing character `index` in `text`, capped at MAX_CONTEXT chars. */
+  /**
+   * The trimmed sentence containing character `index` in `text`, capped at MAX_CONTEXT chars.
+   * Line breaks in `text` are treated as spaces: it usually comes from textContent, where newlines are just HTML
+   * source formatting, and the segmenter would otherwise end a sentence at each of them. Same-length replacement
+   * keeps `index` valid.
+   */
   function sentenceAt(text, index) {
-    for (const s of sentSeg.segment(text)) {
+    for (const s of sentSeg.segment(String(text).replace(/\s/g, ' '))) {
       if (index >= s.index && index < s.index + s.segment.length) {
         return clip(s.segment.replace(/\s+/g, ' ').trim(), index - s.index);
       }

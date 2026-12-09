@@ -13,7 +13,7 @@ const path = require('path');
 const { chromium } = require('playwright-core');
 
 const ROOT = path.join(__dirname, '..', '..');
-const EXT = path.join(ROOT, 'extension');
+const EXT = process.env.EXT ? path.resolve(process.env.EXT) : path.join(ROOT, 'extension');
 const SHOTS = path.join(__dirname, 'screenshots');
 
 function chromePath() {
@@ -227,8 +227,27 @@ async function check(name, fn) {
       assert.equal(await popup.locator('#savedToday').textContent(), '2');
       assert.match(await popup.locator('#review').textContent(), /Review \(2\)/);
       assert.ok(await popup.locator('#openApp').isHidden());
+      assert.match(await popup.locator('#about').textContent(), /About/);
       await popup.screenshot({ path: path.join(SHOTS, '04-popup.png') });
       await popup.close();
+    });
+
+    await check('the extension can read the page URL (needed by the per-site switch)', async () => {
+      const urls = await worker.evaluate(async () => (await chrome.tabs.query({})).map((t) => t.url || ''));
+      assert.ok(urls.some((u) => u.startsWith('http://127.0.0.1')), JSON.stringify(urls));
+    });
+
+    await check('about page credits the dictionary sources and licences', async () => {
+      const about = await context.newPage();
+      await about.goto(extUrl('src/pages/about.html'));
+      await about.locator('#dictStats', { hasText: /entries/ }).waitFor({ timeout: 5000 });
+      const text = await about.locator('main').textContent();
+      for (const s of ['Version 1.0.0', 'CC BY-SA 4.0', 'Wiktionary', 'CMU Pronouncing Dictionary', 'wordfreq', 'MIT', 'Privacy policy']) {
+        assert.ok(text.includes(s), `about page mentions ${s}`);
+      }
+      assert.match(await about.locator('#dictStats').textContent(), /^[\d,.]+ entries, built \d{4}-\d{2}-\d{2}\.$/);
+      await about.screenshot({ path: path.join(SHOTS, '05b-about.png'), fullPage: true });
+      await about.close();
     });
 
     await check('word list shows saved words with their sentence', async () => {

@@ -107,3 +107,12 @@ body.page { min-height: 100vh; }
 .words blockquote { margin: 0; padding-left: 10px; border-left: 3px solid var(--accent-soft); }
 .words textarea { width: 100%; min-height: 60px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); padding: 8px; }
 .words .danger { background: transparent; color: var(--again); border: 1px solid currentColor; height: 34px; }
+
+.about .logo { border-radius: 10px; }
+.about h1 { margin: 0; }
+.about section { margin-top: 14px; }
+.about h2 { font-size: 16px; margin: 0 0 6px; }
+.about p { margin: 6px 0; }
+.about .sources { margin: 8px 0; padding-left: 18px; display: grid; gap: 6px; }
+.about .small { font-size: 13px; }
+.popup .links { margin-top: 12px; text-align: center; font-size: 13px; }

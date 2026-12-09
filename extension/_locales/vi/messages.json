@@ -222,5 +222,60 @@
   },
   "translateFailed": {
     "message": "Không dịch được. Thử lại nhé."
+  },
+  "popupAbout": {
+    "message": "Giới thiệu & nguồn từ điển"
+  },
+  "aboutVersion": {
+    "message": "Phiên bản $V1$",
+    "placeholders": {
+      "v1": {
+        "content": "$1"
+      }
+    }
+  },
+  "aboutIntro": {
+    "message": "Tra từ tiếng Anh ngay khi đọc, lưu kèm câu gốc và ôn lại bằng phương pháp lặp lại ngắt quãng. Miễn phí, không tài khoản, không quảng cáo."
+  },
+  "aboutPrivacyTitle": {
+    "message": "Quyền riêng tư"
+  },
+  "aboutPrivacy": {
+    "message": "VocabCatcher không thu thập dữ liệu nào. Từ bạn lưu nằm trong trình duyệt của bạn và không được gửi đi đâu."
+  },
+  "aboutPrivacyLink": {
+    "message": "Chính sách quyền riêng tư"
+  },
+  "aboutDictTitle": {
+    "message": "Dữ liệu từ điển"
+  },
+  "aboutDictStats": {
+    "message": "$V1$ mục từ, dựng ngày $V2$.",
+    "placeholders": {
+      "v1": {
+        "content": "$1"
+      },
+      "v2": {
+        "content": "$2"
+      }
+    }
+  },
+  "aboutDictLicence": {
+    "message": "Từ điển Anh–Việt được phát hành theo giấy phép"
+  },
+  "aboutFvdp": {
+    "message": "Phần lớn nghĩa Anh–Việt có nguồn gốc từ Dự án Từ điển tiếng Việt miễn phí:"
+  },
+  "aboutDictChanges": {
+    "message": "Thay đổi: lọc lấy các từ thông dụng, làm gọn và rút ngắn nghĩa, nối dạng biến thể với từ gốc, chuyển phiên âm sang IPA. Bạn được dùng lại dữ liệu từ điển theo cùng giấy phép."
+  },
+  "aboutCodeTitle": {
+    "message": "Mã nguồn mở"
+  },
+  "aboutCode": {
+    "message": "Mã nguồn extension được phát hành theo giấy phép MIT:"
+  },
+  "aboutVoices": {
+    "message": "Phát âm dùng giọng đọc có sẵn trong hệ điều hành."
   }
 }

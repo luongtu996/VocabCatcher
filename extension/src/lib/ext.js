@@ -8,7 +8,8 @@
 
   function t(key, sub) {
     try {
-      const s = api && api.i18n.getMessage(key, sub == null ? undefined : String(sub));
+      const subs = sub == null ? undefined : Array.isArray(sub) ? sub.map(String) : String(sub);
+      const s = api && api.i18n.getMessage(key, subs);
       if (s) return s;
     } catch (_) { /* context invalidated after an extension reload */ }
     return key;

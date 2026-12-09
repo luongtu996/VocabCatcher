@@ -30,6 +30,12 @@ test('segment.sentenceAt returns only the sentence containing the index', () => 
   assert.equal(segment.sentenceAt(t, t.indexOf('resilient')), 'Communities proved remarkably resilient.');
 });
 
+test('segment.sentenceAt ignores line breaks from HTML source formatting', () => {
+  const t = 'Coastal cities live with the sea. Higher tides\n      and stronger storms make them more vulnerable every\n  year. Next one.';
+  assert.equal(segment.sentenceAt(t, t.indexOf('vulnerable')),
+    'Higher tides and stronger storms make them more vulnerable every year.');
+});
+
 test('segment.sentenceAt clips long sentences around the word', () => {
   const long = 'word '.repeat(100) + 'target ' + 'word '.repeat(100) + '.';
   const s = segment.sentenceAt(long, long.indexOf('target'));
@@ -237,4 +243,17 @@ test('store settings ignore unknown keys; delete; update; csv; pending outbox', 
   await s.addPending({ type: 'DELETE_WORD' });
   assert.equal((await s.takePending()).length, 2);
   assert.equal((await s.takePending()).length, 0);
+});
+
+// ------------------------------------------------------------------ packaging
+
+test('Chrome package drops nativeMessaging and keeps everything else', () => {
+  const { chromeManifest } = require(path.join(__dirname, '..', '..', 'tools', 'package.js'));
+  const src = JSON.parse(require('fs').readFileSync(path.join(__dirname, '..', '..', 'extension', 'manifest.json'), 'utf8'));
+  const m = chromeManifest(src);
+  assert.deepEqual(m.permissions, src.permissions.filter((p) => p !== 'nativeMessaging'));
+  assert.ok(!m.permissions.includes('nativeMessaging'));
+  assert.deepEqual(m.host_permissions, src.host_permissions);
+  assert.deepEqual(m.content_scripts, src.content_scripts);
+  assert.ok(src.permissions.includes('nativeMessaging'), 'Safari source manifest is left untouched');
 });

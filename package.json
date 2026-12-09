@@ -7,9 +7,13 @@
     "test": "node --test tests/unit/*.test.js",
     "test:e2e": "node tests/e2e/run.js",
     "fsrs:vectors": "node tests/tools/gen-fsrs-vectors.js",
-    "dict:build": "python3 -I tools/dict-build/build.py"
+    "dict:build": "python3 -I tools/dict-build/build.py",
+    "package": "node tools/package.js",
+    "test:e2e:chrome": "node tools/package.js && EXT=dist/chrome node tests/e2e/run.js",
+    "store:assets": "node tests/tools/store-assets.js"
   },
   "devDependencies": {
     "playwright-core": "^1.65.2"
-  }
+  },
+  "license": "MIT"
 }
