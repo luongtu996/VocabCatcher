@@ -63,6 +63,19 @@ async function selectWord(page, id, word, nth = 0) {
   }, [id, word, nth]);
 }
 
+/** Select all text of element #id (a whole paragraph). */
+async function selectBlock(page, id) {
+  await page.evaluate((id) => {
+    const el = document.getElementById(id);
+    el.scrollIntoView({ block: 'center' });
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const sel = document.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+  }, id);
+}
+
 const clearSelection = (page) => page.evaluate(() => document.getSelection().removeAllRanges());
 const bubble = (page) => page.locator('vocabcatcher-bubble .vc');
 
@@ -245,6 +258,45 @@ async function check(name, fn) {
       await review.locator('#grade [data-r="4"]').click();
       await review.locator('#empty:not(.hidden)').waitFor({ timeout: 5000 });
       await review.close();
+    });
+
+    await check('selecting a paragraph lists its harder words with short meanings', async () => {
+      await page.bringToFront();
+      await page.keyboard.press('Escape');
+      await clearSelection(page);
+      await selectBlock(page, 'p2');
+      await page.locator('vocabcatcher-bubble .plist').waitFor({ timeout: 5000 });
+      const words = await page.locator('vocabcatcher-bubble .pw').allTextContents();
+      for (const w of ['expert', 'infrastructure', 'unprecedented', 'goose', 'wetlands']) assert.ok(words.includes(w), `${w} in ${words}`);
+      for (const w of ['the', 'say', 'was']) assert.ok(!words.includes(w), `common word ${w} hidden`);
+      assert.match(await page.locator('vocabcatcher-bubble .prow', { hasText: 'unprecedented' }).textContent(), /chưa từng/);
+      assert.equal(await page.locator('vocabcatcher-bubble .prow.saved .pw').allTextContents().then((a) => a.join()), 'goose');
+      await page.screenshot({ path: path.join(SHOTS, '08-passage.png') });
+    });
+
+    await check('common words can be shown on request', async () => {
+      await page.locator('vocabcatcher-bubble .more').click();
+      await page.locator('vocabcatcher-bubble .pw', { hasText: /^say$/ }).waitFor({ timeout: 2000 });
+      await page.locator('vocabcatcher-bubble .more').click();
+      await page.locator('vocabcatcher-bubble .pw', { hasText: /^say$/ }).waitFor({ state: 'detached', timeout: 2000 });
+    });
+
+    await check('saving from the list keeps only the sentence that word came from', async () => {
+      await page.locator('vocabcatcher-bubble .prow', { hasText: 'unprecedented' }).locator('.star').click();
+      await page.locator('vocabcatcher-bubble .prow.saved', { hasText: 'unprecedented' }).waitFor({ timeout: 5000 });
+      const w = await worker.evaluate(() => new Promise((resolve) => chrome.storage.local.get(['words'], (d) => resolve(d.words.unprecedented))));
+      assert.equal(w.contexts[0].sentence, 'Experts say the infrastructure was unprecedented in scale.');
+    });
+
+    await check('a word in the list opens its details, and Back returns to the list', async () => {
+      await page.locator('vocabcatcher-bubble .pword', { hasText: 'infrastructure' }).click();
+      await page.locator('vocabcatcher-bubble .word', { hasText: /^infrastructure$/ }).waitFor({ timeout: 5000 });
+      assert.match(await bubble(page).textContent(), /hạ tầng/);
+      await page.screenshot({ path: path.join(SHOTS, '09-passage-detail.png') });
+      await page.locator('vocabcatcher-bubble .back').click();
+      await page.locator('vocabcatcher-bubble .plist').waitFor({ timeout: 2000 });
+      await page.keyboard.press('Escape');
+      await clearSelection(page);
     });
 
     await check('turning the site off in the popup stops lookups there', async () => {

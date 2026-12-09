@@ -166,5 +166,61 @@
         "content": "$1"
       }
     }
+  },
+  "back": {
+    "message": "Back"
+  },
+  "passageTitle": {
+    "message": "$VALUE$ words to learn",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "passageSaved": {
+    "message": "$VALUE$ saved",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "passageHint": {
+    "message": "Tap a word for details, ☆ to save"
+  },
+  "passageEmpty": {
+    "message": "No dictionary words in this selection"
+  },
+  "showCommon": {
+    "message": "Show $VALUE$ common words",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hideCommon": {
+    "message": "Hide common words"
+  },
+  "translatePassage": {
+    "message": "Translate into Vietnamese"
+  },
+  "translating": {
+    "message": "Translating…"
+  },
+  "translateDownloading": {
+    "message": "Downloading translation model… $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "translateUnavailable": {
+    "message": "This version of Chrome cannot translate offline."
+  },
+  "translateFailed": {
+    "message": "Could not translate. Try again."
   }
 }

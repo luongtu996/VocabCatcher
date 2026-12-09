@@ -50,7 +50,26 @@
     return isWord(t) ? t : null;
   }
 
-  const api = { isWord, wordAt, sentenceAt, fromSelection, MAX_CONTEXT };
+  /** Longest selection treated as a passage; anything longer is probably "select all" or a copy. */
+  const MAX_PASSAGE = 3000;
+
+  /** Lookup-able words in `text`, in order, with their offsets: [{word, index}]. */
+  function wordsIn(text) {
+    const out = [];
+    for (const s of wordSeg.segment(text || '')) {
+      if (s.isWordLike && isWord(s.segment)) out.push({ word: s.segment, index: s.index });
+    }
+    return out;
+  }
+
+  /** True when a selection is a multi-word passage we can list words for (not one word, not a whole page). */
+  function isPassage(selected) {
+    const t = (selected || '').trim();
+    if (!t || t.length > MAX_PASSAGE || fromSelection(t)) return false;
+    return wordsIn(t).length >= 2;
+  }
+
+  const api = { isWord, wordAt, sentenceAt, fromSelection, wordsIn, isPassage, MAX_CONTEXT, MAX_PASSAGE };
   root.VC = root.VC || {};
   root.VC.segment = api;
   if (typeof module === 'object' && module.exports) module.exports = api;

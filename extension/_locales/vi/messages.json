@@ -166,5 +166,61 @@
         "content": "$1"
       }
     }
+  },
+  "back": {
+    "message": "Quay lại"
+  },
+  "passageTitle": {
+    "message": "$VALUE$ từ đáng học",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "passageSaved": {
+    "message": "Đã lưu $VALUE$ từ",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "passageHint": {
+    "message": "Bấm vào từ để xem chi tiết, ☆ để lưu"
+  },
+  "passageEmpty": {
+    "message": "Không có từ nào trong từ điển"
+  },
+  "showCommon": {
+    "message": "Hiện $VALUE$ từ thông dụng",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hideCommon": {
+    "message": "Ẩn từ thông dụng"
+  },
+  "translatePassage": {
+    "message": "Dịch sang tiếng Việt"
+  },
+  "translating": {
+    "message": "Đang dịch…"
+  },
+  "translateDownloading": {
+    "message": "Đang tải gói dịch… $VALUE$%",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "translateUnavailable": {
+    "message": "Bản Chrome này chưa dịch offline được."
+  },
+  "translateFailed": {
+    "message": "Không dịch được. Thử lại nhé."
   }
 }

@@ -3,6 +3,7 @@
 Bắt từ vựng tiếng Anh ngay khi đọc web, lưu kèm câu gốc, ôn lại bằng flashcard lặp lại ngắt quãng (FSRS).
 
 - Bôi đen một từ trên trang → bong bóng hiện nghĩa Anh–Việt, phiên âm IPA, nút phát âm và nút **Lưu**.
+- Bôi đen cả câu hoặc cả đoạn → danh sách các từ đáng học trong đoạn kèm nghĩa ngắn. Mỗi từ lưu kèm đúng câu chứa nó. Có nút dịch cả đoạn bằng bộ dịch offline của Chrome.
 - Từ dạng biến thể được đưa về từ gốc (`went` → go, `geese` → goose). Với từ có nghĩa riêng như `running`, bong bóng có thêm nút chuyển sang `run`.
 - Ôn hằng ngày: mặt trước là câu gốc có chỗ trống, mặt sau là nghĩa, phiên âm và nguồn.
 - Chạy hoàn toàn trên máy: không server, không tài khoản, không quảng cáo, không analytics ([chính sách](docs/privacy.md)).
@@ -12,17 +13,19 @@ Bắt từ vựng tiếng Anh ngay khi đọc web, lưu kèm câu gốc, ôn l�
 | Phần | Trạng thái | Đã kiểm tra |
 |---|---|---|
 | Từ điển offline ([`tools/dict-build`](tools/dict-build/README.md)) | ✅ 17.540 mục, phủ 82,3% top 30k từ, 0,86 MB nén | 21 test Python |
-| Extension ([`extension/`](extension)) cho Chrome và Safari | ✅ Bong bóng tra từ, lưu, popup, trang ôn tập và danh sách từ (dùng trên Chrome) | 19 unit test + 17 bước e2e trên Chromium thật |
+| Extension ([`extension/`](extension)) cho Chrome và Safari | ✅ Bong bóng tra từ, lưu, popup, trang ôn tập và danh sách từ (dùng trên Chrome) | 21 unit test + 21 bước e2e trên Chromium thật |
 | Lõi Swift ([`ios/Core`](ios/Core)): FSRS, giao thức, lịch ôn | ✅ | 20 test `swift test` trên Linux. FSRS khớp từng bước với bản JS |
 | App iOS ([`ios/`](ios/README.md)): SwiftUI, SwiftData, StoreKit 2, Safari handler | ⚠️ Đã viết đủ, **chưa build bằng Xcode** (chỉ có Linux) | Cú pháp Swift đã kiểm tra. Cần build và chạy trên Mac |
 
 Kế hoạch tổng thể: [PLAN.md](PLAN.md). Giao thức extension ↔ app: [docs/protocol.md](docs/protocol.md). Đánh giá từ điển: [docs/dictionary-evaluation.md](docs/dictionary-evaluation.md).
 
-## Chạy thử trên Chrome (không cần Mac)
+## Cài trên Chrome (không cần Mac)
+
+Hướng dẫn đầy đủ: [docs/install-chrome.md](docs/install-chrome.md). Tóm tắt:
 
 1. Mở `chrome://extensions`, bật **Developer mode**.
 2. Bấm **Load unpacked**, chọn thư mục `extension/`.
-3. Mở một bài báo tiếng Anh, bôi đen một từ.
+3. Mở một bài báo tiếng Anh, bôi đen một từ hoặc cả đoạn.
 4. Bấm icon VocabCatcher trên thanh công cụ để xem thống kê, mở **Ôn tập** hoặc **Từ của tôi**.
 
 Trên Chrome, từ đã lưu nằm trong `chrome.storage.local` của extension. Trên Safari iOS, từ được lưu vào app.

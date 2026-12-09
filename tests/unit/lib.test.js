@@ -38,6 +38,21 @@ test('segment.sentenceAt clips long sentences around the word', () => {
   assert.ok(s.startsWith('…') && s.endsWith('…'));
 });
 
+test('segment.wordsIn lists lookup-able words with their offsets', () => {
+  const t = 'In 2024, the “resilient” town—rebuilt fast.';
+  assert.deepEqual(segment.wordsIn(t).map((x) => x.word), ['In', 'the', 'resilient', 'town', 'rebuilt', 'fast']);
+  const r = segment.wordsIn(t).find((x) => x.word === 'resilient');
+  assert.equal(t.slice(r.index, r.index + 9), 'resilient');
+});
+
+test('segment.isPassage: several words yes; one word, numbers only or a whole page no', () => {
+  assert.equal(segment.isPassage('The geese returned to the wetlands.'), true);
+  assert.equal(segment.isPassage('take after'), true);
+  assert.equal(segment.isPassage(' resilient, '), false);
+  assert.equal(segment.isPassage('12 34'), false);
+  assert.equal(segment.isPassage('word '.repeat(segment.MAX_PASSAGE)), false);
+});
+
 test('segment.fromSelection accepts one word with punctuation, rejects phrases and numbers', () => {
   assert.equal(segment.fromSelection(' resilient, '), 'resilient');
   assert.equal(segment.fromSelection('“Hello”'), 'Hello');

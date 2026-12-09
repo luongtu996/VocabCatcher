@@ -11,6 +11,7 @@ const dictionary = VC.dict.createDictionary(async (name) => {
 });
 const store = VC.store.createStore(api.storage.local);
 const native = VC.native;
+const MAX_PASSAGE_WORDS = 600; // word occurrences looked up per passage selection
 
 const hostOf = (url) => {
   try { return new URL(url).hostname; } catch (_) { return ''; }
@@ -66,6 +67,39 @@ const handlers = {
       saved: !!result && set.has(result.headword),
       savedAlt: !!(result && result.alt) && set.has(result.alt.headword),
     };
+  },
+
+  /**
+   * Look up every word of a selected passage. `words` is [{w, i}] (surface and offset in the selection).
+   * Returns one item per distinct headword, in order of first appearance, with a short gloss and its rank.
+   */
+  async LOOKUP_MANY(msg, sender) {
+    pingOnce();
+    const settings = await store.getSettings();
+    const host = hostOf((sender.tab && sender.tab.url) || msg.url || '');
+    if (host && settings.disabledHosts.includes(host)) return { ok: true, disabled: true };
+    const words = Array.isArray(msg.words) ? msg.words.slice(0, MAX_PASSAGE_WORDS) : [];
+    const set = await savedSet();
+    const seenSurface = new Set();
+    const byHead = new Map();
+    let missing = 0;
+    for (const { w, i } of words) {
+      const key = String(w).toLowerCase();
+      if (seenSurface.has(key)) continue;
+      seenSurface.add(key);
+      const r = await dictionary.lookup(String(w));
+      if (!r) { missing += 1; continue; }
+      // Same headword as the single-word bubble ("news" stays news); the detail view offers the base form.
+      const head = r;
+      if (byHead.has(head.headword)) continue;
+      const first = (head.entry.s && head.entry.s[0]) || [null, []];
+      byHead.set(head.headword, {
+        surface: String(w), index: Number(i) || 0, headword: head.headword,
+        rank: typeof head.entry.r === 'number' ? head.entry.r : null,
+        pos: first[0], gloss: first[1][0] || '', saved: set.has(head.headword),
+      });
+    }
+    return { ok: true, items: [...byHead.values()], missing };
   },
 
   async SAVE(msg, sender) {

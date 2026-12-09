@@ -6,7 +6,7 @@
   root.__vocabcatcherLoaded = true;
 
   const { api, ask } = root.VC.ext;
-  const { fromSelection, sentenceAt } = root.VC.segment;
+  const { fromSelection, sentenceAt, isPassage, wordsIn } = root.VC.segment;
   const bubble = root.VC.bubble;
 
   const SELECTION_DEBOUNCE_MS = 350;
@@ -38,6 +38,62 @@
     }
   }
 
+  /**
+   * Where the selection starts inside its enclosing block: {text, start}, so that offset `i` of the selected text
+   * is offset `start + i` of `text`. range.toString() and textContent both concatenate the same text nodes.
+   */
+  function blockOffset(range) {
+    const common = range.commonAncestorContainer;
+    const el = common.nodeType === Node.ELEMENT_NODE ? common : common.parentElement;
+    const block = (el && el.closest(BLOCK_SELECTOR)) || document.body;
+    try {
+      const pre = document.createRange();
+      pre.selectNodeContents(block);
+      pre.setEnd(range.startContainer, range.startOffset);
+      return { text: block.textContent || '', start: pre.toString().length };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /** Chrome's on-device translator (Chrome 138+), created on first use and reused. */
+  let translator = null;
+  const translatorApi = () => (typeof root.Translator !== 'undefined' ? root.Translator : null);
+  const TRANSLATE_LANGS = { sourceLanguage: 'en', targetLanguage: 'vi' };
+
+  const TRANSLATE_IDLE_MS = 45000; // give up when the model download or translation makes no progress
+
+  async function translate(text, onProgress) {
+    const T = translatorApi();
+    if (!T) throw new Error('unavailable');
+    let timer = null;
+    let fail = null;
+    const stalled = new Promise((_, reject) => { fail = reject; });
+    const poke = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fail(new Error('timeout')), TRANSLATE_IDLE_MS);
+    };
+    poke();
+    try {
+      if (!translator) {
+        const availability = await Promise.race([T.availability(TRANSLATE_LANGS), stalled]);
+        if (availability === 'unavailable') throw new Error('unavailable');
+        translator = await Promise.race([T.create(Object.assign({
+          monitor(m) {
+            m.addEventListener('downloadprogress', (e) => {
+              poke();
+              onProgress(Math.round((e.loaded || 0) * 100));
+            });
+          },
+        }, TRANSLATE_LANGS)), stalled]);
+      }
+      poke();
+      return await Promise.race([translator.translate(text), stalled]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   function rectFor(range) {
     const rects = range.getClientRects();
     const r = rects.length ? rects[0] : range.getBoundingClientRect();
@@ -49,7 +105,9 @@
     if (!sel || sel.rangeCount === 0 || sel.isCollapsed) return;
     const range = sel.getRangeAt(0);
     if (isEditable(range.commonAncestorContainer)) return;
-    const word = fromSelection(sel.toString());
+    const selected = sel.toString();
+    if (settings.trigger === 'selection' && isPassage(selected)) return lookupPassage(range, selected);
+    const word = fromSelection(selected);
     if (!word) return;
 
     const rect = rectFor(range);
@@ -76,6 +134,46 @@
         url: location.href,
         title: document.title,
       }),
+    });
+  }
+
+  /** A multi-word selection: list its words with short meanings; each can be opened or saved. */
+  async function lookupPassage(range, selected) {
+    const rect = rectFor(range);
+    const key = `passage:${selected.length}:${selected.slice(0, 40)}@${Math.round(rect.left)},${Math.round(rect.top)}`;
+    if (key === lastKey && bubble.isOpen()) return;
+    lastKey = key;
+
+    // Offsets come from the raw range text: Selection.toString() is rendered text (extra newlines, collapsed
+    // spaces) and would not line up with the block's textContent.
+    const raw = range.toString();
+    const words = wordsIn(raw).map(({ word, index }) => ({ w: word, i: index }));
+    const seq = ++lookupSeq;
+    const res = await ask('LOOKUP_MANY', { words, url: location.href });
+    if (seq !== lookupSeq || !res.ok || res.disabled) return;
+
+    const where = blockOffset(range);
+    const sentenceOf = (item) => (where ? sentenceAt(where.text, where.start + item.index) : null)
+      || sentenceAt(raw, item.index);
+    const text = selected.replace(/\s+/g, ' ').trim();
+
+    bubble.showPassage({
+      rect,
+      items: res.items,
+      missing: res.missing,
+      onSpeak: (w) => root.VC.speech.speak(w, settings.voice),
+      onOpen: async (item) => {
+        const r = await ask('LOOKUP', { word: item.surface, url: location.href });
+        return r.ok && !r.disabled ? r : null;
+      },
+      onSave: (item, headword) => ask('SAVE', {
+        headword,
+        surface: item.surface,
+        sentence: sentenceOf(item),
+        url: location.href,
+        title: document.title,
+      }),
+      onTranslate: translatorApi() ? (onProgress) => translate(text, onProgress) : null,
     });
   }
 
